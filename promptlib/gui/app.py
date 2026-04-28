@@ -156,11 +156,12 @@ class PromptLibApp(QMainWindow):
 
     def save_current_prompt(self):
         if not self.current_prompt_id: return
-        prompt = self.api.get_prompt(self.current_prompt_id)
-        if prompt:
-            prompt.content = self.content_editor.toPlainText()
-            self.api.storage.save(prompt)
-            QMessageBox.information(self, "نجاح", "تم حفظ المطالبة بنجاح!")
+        try:
+            content = self.content_editor.toPlainText()
+            self.api.update_prompt(self.current_prompt_id, content)
+            QMessageBox.information(self, "نجاح", "تم حفظ وتحديث فهرس المطالبة بنجاح!")
+        except Exception as e:
+            QMessageBox.critical(self, "خطأ", f"فشل الحفظ: {str(e)}")
 
     def render_prompt(self):
         if not self.current_prompt_id: return
