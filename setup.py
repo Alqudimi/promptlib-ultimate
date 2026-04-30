@@ -9,9 +9,11 @@ setup(
         "PySide6",
         "qtawesome",
         "qt-material",
-        "sqlite3",
+        
         "typing-extensions",
-        "uuid",
+        "jinja2",
+        "typer",
+        "tabulate",
     ],
     entry_points={
         "console_scripts": [
@@ -19,8 +21,8 @@ setup(
             "promptlib-gui=promptlib.gui:main",
         ],
     },
-    author="Your Name",
-    description="A powerful prompt management library with GUI and CLI",
+    author="Abdulaziz Alqudimi",
+    description="A professional Python library for managing LLM prompts with GUI, CLI, and Semantic Search",
     long_description=open("README.md", encoding="utf-8").read(),
     long_description_content_type="text/markdown",
     keywords="prompt engineering, llm, gui, pyside6",
