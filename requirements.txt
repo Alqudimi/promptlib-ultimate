@@ -7,5 +7,6 @@ faiss-cpu>=1.7.0
 loguru>=0.7.0
 pytest>=7.0.0
 typing-extensions>=4.5.0
-sqlite3
-uuid
+jinja2>=3.1.0
+typer>=0.9.0
+tabulate>=0.9.0
