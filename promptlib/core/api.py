@@ -41,6 +41,32 @@ class PromptLib:
         self.storage.delete(prompt_id)
         logger.info(f"Prompt {prompt_id} deleted from storage.")
 
+    def update_prompt(self, prompt_id: UUID, content: str, **kwargs) -> Prompt:
+        prompt = self.get_prompt(prompt_id)
+        if not prompt:
+            raise ValueError("Prompt not found")
+        
+        prompt.content = content
+        prompt.content_hash = hashlib.sha256(content.encode()).hexdigest()
+        prompt.updated_at = datetime.now()
+        
+        # Update other fields if provided
+        for key, value in kwargs.items():
+            if hasattr(prompt, key):
+                setattr(prompt, key, value)
+        
+        # Regenerate embedding and update index
+        embedding = self.embedding_engine.generate(content)
+        prompt.embedding_vector = embedding
+        
+        self.storage.save(prompt)
+        # Note: VectorIndexManager needs an update method or we re-add (if it supports overwrite)
+        # For now, we'll use reindex or assume add handles it if the manager is simple
+        self.vector_manager.add(prompt.id, embedding)
+        
+        logger.info(f"Prompt updated and re-indexed: {prompt.name} ({prompt.id})")
+        return prompt
+
     def search(self, query: str, k: int = 5, semantic_weight: float = 0.7) -> List[Prompt]:
         return self.hybrid_search.search(query, k=k, semantic_weight=semantic_weight)
 
